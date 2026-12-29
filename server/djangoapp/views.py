@@ -1,5 +1,5 @@
 # Uncomment the required imports before adding the code
-from .restapis import get_request
+from .restapis import get_request, analyze_review_sentiments, post_review
 from django.shortcuts import render
 from django.http import HttpResponseRedirect, HttpResponse
 from django.contrib.auth.models import User
@@ -143,6 +143,8 @@ def add_review(request):
             response = post_review(data)
             return JsonResponse({"status":200})
         except:
+            import traceback; traceback.print_exc()
+            import traceback; traceback.print_exc()
             return JsonResponse({"status":401,"message":"Error in posting review"})
     else:
         return JsonResponse({"status":403,"message":"Unauthorized"})
